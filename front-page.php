@@ -1,6 +1,6 @@
 <?php
 /**
- * Perfume storefront front page.
+ * Perfume Mania inspired storefront front page.
  *
  * @package Aromiq_Perfume
  */
@@ -13,71 +13,129 @@ get_header();
 			<div class="aromiq-hero-copy">
 				<p class="aromiq-eyebrow"><?php esc_html_e( 'Signature Scent', 'aromiq-perfume' ); ?></p>
 				<h1 class="aromiq-title"><?php esc_html_e( 'Find Your Signature Scent with Aromiq', 'aromiq-perfume' ); ?></h1>
-				<p class="aromiq-lede"><?php esc_html_e( 'Experience luxurious fragrances crafted to elevate your presence, define your mood, and leave a memorable trail everywhere you go.', 'aromiq-perfume' ); ?></p>
-				<div class="aromiq-hero-actions">
-					<a class="aromiq-button" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Explore the Scent', 'aromiq-perfume' ); ?></a>
-					<a class="aromiq-button aromiq-button--light" href="#collection"><?php esc_html_e( 'Discover Collection', 'aromiq-perfume' ); ?></a>
-				</div>
-				<div class="aromiq-hero-stats" aria-label="<?php esc_attr_e( 'Store highlights', 'aromiq-perfume' ); ?>">
-					<div class="aromiq-stat"><strong>120+</strong><span><?php esc_html_e( 'Premium blends', 'aromiq-perfume' ); ?></span></div>
-					<div class="aromiq-stat"><strong>4.9</strong><span><?php esc_html_e( 'Average rating', 'aromiq-perfume' ); ?></span></div>
-					<div class="aromiq-stat"><strong>24h</strong><span><?php esc_html_e( 'Gift dispatch', 'aromiq-perfume' ); ?></span></div>
-				</div>
+				<p class="aromiq-lede"><?php esc_html_e( 'Experience a world of luxurious fragrances crafted to elevate your presence and define your signature scent.', 'aromiq-perfume' ); ?></p>
+				<a class="aromiq-button" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Explore the Scent', 'aromiq-perfume' ); ?></a>
 			</div>
-			<div class="aromiq-hero-art" aria-hidden="true">
-				<div class="aromiq-bottle"></div>
+
+			<div class="aromiq-hero-stage" aria-hidden="true">
+				<span class="aromiq-orbit aromiq-orbit--one"></span>
+				<span class="aromiq-orbit aromiq-orbit--two"></span>
+				<div class="aromiq-bottle aromiq-bottle--hero"></div>
 				<div class="aromiq-floating-card">
-					<h3><?php esc_html_e( 'Velvet Rose Perfume', 'aromiq-perfume' ); ?></h3>
-					<p><?php esc_html_e( 'Luxury in every note with floral warmth, creamy musk, and soft amber.', 'aromiq-perfume' ); ?></p>
+					<div class="aromiq-floating-thumb"></div>
+					<div>
+						<h3><?php esc_html_e( 'Velvet Rose Perfume', 'aromiq-perfume' ); ?></h3>
+						<p><?php esc_html_e( 'Luxury in every note.', 'aromiq-perfume' ); ?></p>
+					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="aromiq-section aromiq-split" id="video">
-		<div class="aromiq-video-card" aria-label="<?php esc_attr_e( 'Immersive fragrance video preview', 'aromiq-perfume' ); ?>">
+	<section class="aromiq-category-strip" aria-label="<?php esc_attr_e( 'Fragrance categories', 'aromiq-perfume' ); ?>">
+		<?php
+		$categories = array(
+			array( 'label' => __( 'Women', 'aromiq-perfume' ), 'links' => __( 'Perfumes · Deo & Sprays · Body Mist', 'aromiq-perfume' ) ),
+			array( 'label' => __( 'Men', 'aromiq-perfume' ), 'links' => __( 'Body Mist · Roll On · Perfumes', 'aromiq-perfume' ) ),
+			array( 'label' => __( 'Giftsets', 'aromiq-perfume' ), 'links' => __( 'For Him · For Her · Combo’s', 'aromiq-perfume' ) ),
+			array( 'label' => __( 'Unisex', 'aromiq-perfume' ), 'links' => __( 'Perfumes · Deo & Sprays · Combo’s', 'aromiq-perfume' ) ),
+		);
+		foreach ( $categories as $index => $category ) :
+			?>
+			<a class="aromiq-category-card" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>">
+				<span class="aromiq-category-icon aromiq-category-icon--<?php echo esc_attr( $index + 1 ); ?>" aria-hidden="true"></span>
+				<strong><?php echo esc_html( $category['label'] ); ?></strong>
+				<small><?php echo esc_html( $category['links'] ); ?></small>
+			</a>
+			<?php
+		endforeach;
+		?>
+	</section>
+
+	<section class="aromiq-video-showcase" id="video">
+		<div class="aromiq-video-frame" aria-label="<?php esc_attr_e( 'Immersive fragrance video preview', 'aromiq-perfume' ); ?>">
 			<span class="aromiq-play" aria-hidden="true">▶</span>
 		</div>
-		<div>
+		<div class="aromiq-video-products">
 			<p class="aromiq-eyebrow"><?php esc_html_e( 'Immersive Video', 'aromiq-perfume' ); ?></p>
 			<h2 class="aromiq-section-title"><?php esc_html_e( 'Fragrances Through Video', 'aromiq-perfume' ); ?></h2>
-			<p class="aromiq-lede"><?php esc_html_e( 'Bring your perfume ritual to life with a cinematic hero area, smooth product storytelling, and WooCommerce-ready shopping paths.', 'aromiq-perfume' ); ?></p>
-			<div class="aromiq-feature-list">
-				<div class="aromiq-feature-item"><span>01</span><div><h3><?php esc_html_e( 'Premium Notes', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'Highlight floral, woody, spicy, and aromatic fragrance families.', 'aromiq-perfume' ); ?></p></div></div>
-				<div class="aromiq-feature-item"><span>02</span><div><h3><?php esc_html_e( 'Shop-Ready Layouts', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'Product grids automatically use WooCommerce products when available.', 'aromiq-perfume' ); ?></p></div></div>
-			</div>
+			<?php aromiq_perfume_product_grid( 4, 'compact' ); ?>
 		</div>
 	</section>
 
-	<section class="aromiq-section" id="shop">
+	<section class="aromiq-section aromiq-note-section" id="shop">
 		<p class="aromiq-eyebrow"><?php esc_html_e( 'Premium Fragrances', 'aromiq-perfume' ); ?></p>
 		<h2 class="aromiq-section-title"><?php esc_html_e( 'Explore Our Signature Fragrances', 'aromiq-perfume' ); ?></h2>
-		<p class="aromiq-lede"><?php esc_html_e( 'A refreshing and graceful selection designed to brighten everyday moments and create subtle, memorable impressions.', 'aromiq-perfume' ); ?></p>
-		<?php aromiq_perfume_product_grid( 4 ); ?>
+		<div class="aromiq-note-grid">
+			<article><span>01</span><h3><?php esc_html_e( 'Fresh Floral', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'A refreshing and graceful fragrance with soft floral notes, designed to brighten everyday moments.', 'aromiq-perfume' ); ?></p></article>
+			<article><span>02</span><h3><?php esc_html_e( 'Warm Amber', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'A smooth and elegant blend with warm undertones for a subtle yet memorable impression.', 'aromiq-perfume' ); ?></p></article>
+			<article><span>03</span><h3><?php esc_html_e( 'Modern Woods', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'A bold and sophisticated scent crafted for modern elegance and lasting confidence.', 'aromiq-perfume' ); ?></p></article>
+		</div>
+	</section>
+
+	<section class="aromiq-gender-section" id="for-him">
+		<div class="aromiq-editorial-card aromiq-editorial-card--him">
+			<div class="aromiq-bottle aromiq-bottle--editorial"></div>
+			<p><?php esc_html_e( 'For Him', 'aromiq-perfume' ); ?></p>
+		</div>
+		<div class="aromiq-gender-content">
+			<p class="aromiq-eyebrow"><?php esc_html_e( 'For Him', 'aromiq-perfume' ); ?></p>
+			<h2 class="aromiq-section-title"><?php esc_html_e( 'Bold Scents for the Modern Man', 'aromiq-perfume' ); ?></h2>
+			<div class="aromiq-tabs"><span class="aromiq-tab"><?php esc_html_e( 'Best Seller', 'aromiq-perfume' ); ?></span><span class="aromiq-tab"><?php esc_html_e( 'On Sale', 'aromiq-perfume' ); ?></span></div>
+			<?php aromiq_perfume_product_grid( 4, 'mini' ); ?>
+		</div>
+	</section>
+
+	<section class="aromiq-gender-section aromiq-gender-section--reverse" id="for-her">
+		<div class="aromiq-editorial-card aromiq-editorial-card--her">
+			<div class="aromiq-bottle aromiq-bottle--editorial"></div>
+			<p><?php esc_html_e( 'For Her', 'aromiq-perfume' ); ?></p>
+		</div>
+		<div class="aromiq-gender-content">
+			<p class="aromiq-eyebrow"><?php esc_html_e( 'For Her', 'aromiq-perfume' ); ?></p>
+			<h2 class="aromiq-section-title"><?php esc_html_e( 'Elegant Fragrances for Every Woman', 'aromiq-perfume' ); ?></h2>
+			<div class="aromiq-tabs"><span class="aromiq-tab"><?php esc_html_e( 'Best Seller', 'aromiq-perfume' ); ?></span><span class="aromiq-tab"><?php esc_html_e( 'On Sale', 'aromiq-perfume' ); ?></span></div>
+			<?php aromiq_perfume_product_grid( 5, 'mini' ); ?>
+		</div>
+	</section>
+
+	<section class="aromiq-image-ribbon" aria-hidden="true">
+		<?php for ( $i = 1; $i <= 8; $i++ ) : ?>
+			<span class="aromiq-ribbon-tile aromiq-ribbon-tile--<?php echo esc_attr( $i ); ?>"></span>
+		<?php endfor; ?>
 	</section>
 
 	<section class="aromiq-band" id="collection">
 		<div class="aromiq-section">
 			<p class="aromiq-eyebrow"><?php esc_html_e( 'Our Collection', 'aromiq-perfume' ); ?></p>
 			<h2 class="aromiq-section-title"><?php esc_html_e( 'Fragrances for Every Style', 'aromiq-perfume' ); ?></h2>
-			<div class="aromiq-collection-grid">
-				<article class="aromiq-collection-card" id="for-him" style="--card-gradient: linear-gradient(135deg, #8d6a57, #2a1a16);"><h3><?php esc_html_e( 'For Him', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'Bold scents for the modern man.', 'aromiq-perfume' ); ?></p><a class="aromiq-button aromiq-button--light" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Shop Men', 'aromiq-perfume' ); ?></a></article>
-				<article class="aromiq-collection-card" id="for-her" style="--card-gradient: linear-gradient(135deg, #f1b9ad, #813b4b);"><h3><?php esc_html_e( 'For Her', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'Elegant fragrances for every woman.', 'aromiq-perfume' ); ?></p><a class="aromiq-button aromiq-button--light" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Shop Women', 'aromiq-perfume' ); ?></a></article>
-				<article class="aromiq-collection-card" style="--card-gradient: linear-gradient(135deg, #d8b66e, #596048);"><h3><?php esc_html_e( 'Giftsets', 'aromiq-perfume' ); ?></h3><p><?php esc_html_e( 'Curated boxes for unforgettable occasions.', 'aromiq-perfume' ); ?></p><a class="aromiq-button aromiq-button--light" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Shop Gifts', 'aromiq-perfume' ); ?></a></article>
-			</div>
+			<div class="aromiq-tabs aromiq-tabs--center"><span class="aromiq-tab"><?php esc_html_e( 'Best Seller', 'aromiq-perfume' ); ?></span><span class="aromiq-tab"><?php esc_html_e( 'Floral', 'aromiq-perfume' ); ?></span><span class="aromiq-tab"><?php esc_html_e( 'New Arrivals', 'aromiq-perfume' ); ?></span><span class="aromiq-tab"><?php esc_html_e( 'On Sale', 'aromiq-perfume' ); ?></span></div>
+			<?php aromiq_perfume_product_grid( 8, 'shop' ); ?>
 		</div>
 	</section>
 
-	<section class="aromiq-section">
-		<p class="aromiq-eyebrow"><?php esc_html_e( 'Favorite Fragrances', 'aromiq-perfume' ); ?></p>
-		<h2 class="aromiq-section-title"><?php esc_html_e( 'Refined Scents for Every Moment', 'aromiq-perfume' ); ?></h2>
-		<div class="aromiq-tabs" aria-label="<?php esc_attr_e( 'Product categories', 'aromiq-perfume' ); ?>">
-			<span class="aromiq-tab"><?php esc_html_e( 'Best Seller', 'aromiq-perfume' ); ?></span>
-			<span class="aromiq-tab"><?php esc_html_e( 'Floral', 'aromiq-perfume' ); ?></span>
-			<span class="aromiq-tab"><?php esc_html_e( 'New Arrivals', 'aromiq-perfume' ); ?></span>
-			<span class="aromiq-tab"><?php esc_html_e( 'On Sale', 'aromiq-perfume' ); ?></span>
+	<section class="aromiq-favorites">
+		<div class="aromiq-favorite-copy">
+			<p class="aromiq-eyebrow"><?php esc_html_e( 'Favorite Fragrances', 'aromiq-perfume' ); ?></p>
+			<h2 class="aromiq-section-title"><?php esc_html_e( 'Refined Scents for Every Moment', 'aromiq-perfume' ); ?></h2>
+			<a class="aromiq-button" href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Discover Collection', 'aromiq-perfume' ); ?></a>
 		</div>
-		<?php aromiq_perfume_product_grid( 8 ); ?>
+		<div class="aromiq-favorite-list">
+			<?php
+			$favorites = array(
+				__( 'A light and refreshing fragrance with clean notes for everyday confidence.', 'aromiq-perfume' ),
+				__( 'A deep and intense scent crafted for the night with richness and elegance.', 'aromiq-perfume' ),
+				__( 'A smooth and refined aroma with subtle warmth and sophistication.', 'aromiq-perfume' ),
+				__( 'A bold and energetic fragrance with rich undertones for a confident statement.', 'aromiq-perfume' ),
+				__( 'A cool and calming scent with fresh aquatic notes for a relaxed modern feel.', 'aromiq-perfume' ),
+			);
+			foreach ( $favorites as $favorite ) :
+				?>
+				<article><span aria-hidden="true">✦</span><h3><?php echo esc_html( $favorite ); ?></h3></article>
+				<?php
+			endforeach;
+			?>
+		</div>
 	</section>
 
 	<section class="aromiq-section" id="testimonials">
@@ -93,8 +151,8 @@ get_header();
 		<p class="aromiq-eyebrow"><?php esc_html_e( 'Gallery', 'aromiq-perfume' ); ?></p>
 		<h2 class="aromiq-section-title"><?php esc_html_e( 'A Glimpse Into Our Fragrance World', 'aromiq-perfume' ); ?></h2>
 		<div class="aromiq-gallery-grid" aria-hidden="true">
-			<?php for ( $i = 1; $i <= 6; $i++ ) : ?>
-				<div class="aromiq-gallery-tile" style="--tile-gradient: linear-gradient(135deg, hsl(<?php echo esc_attr( 12 + $i * 15 ); ?> 54% 84%), hsl(<?php echo esc_attr( 345 + $i * 8 ); ?> 32% 38%));"></div>
+			<?php for ( $i = 1; $i <= 11; $i++ ) : ?>
+				<div class="aromiq-gallery-tile aromiq-gallery-tile--<?php echo esc_attr( $i ); ?>"></div>
 			<?php endfor; ?>
 		</div>
 	</section>

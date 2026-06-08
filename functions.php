@@ -67,25 +67,43 @@ function aromiq_perfume_shop_url() {
 }
 
 /**
+ * Return curated demo products for stores that have not installed WooCommerce yet.
+ *
+ * @return array<int, array<string, string|bool>>
+ */
+function aromiq_perfume_demo_product_data() {
+	return array(
+		array( 'name' => __( 'Malesuad', 'aromiq-perfume' ), 'price' => '$199.00', 'note' => __( 'Velvet rose and clean musk', 'aromiq-perfume' ), 'sale' => false ),
+		array( 'name' => __( 'Rhoncus', 'aromiq-perfume' ), 'price' => '$89.00', 'note' => __( 'Amber spice for evenings', 'aromiq-perfume' ), 'sale' => true ),
+		array( 'name' => __( 'Porttitor', 'aromiq-perfume' ), 'price' => '$220.00', 'note' => __( 'Citrus, jasmine, and cedar', 'aromiq-perfume' ), 'sale' => false ),
+		array( 'name' => __( 'Integer', 'aromiq-perfume' ), 'price' => '$178.00', 'note' => __( 'Sandalwood and soft leather', 'aromiq-perfume' ), 'sale' => false ),
+		array( 'name' => __( 'Laciniest', 'aromiq-perfume' ), 'price' => '$203.00', 'note' => __( 'Powdery iris and tonka bean', 'aromiq-perfume' ), 'sale' => false ),
+		array( 'name' => __( 'Praesent', 'aromiq-perfume' ), 'price' => '$140.00', 'note' => __( 'Fresh aquatic mineral notes', 'aromiq-perfume' ), 'sale' => true ),
+		array( 'name' => __( 'Yefficitur', 'aromiq-perfume' ), 'price' => '$99.00', 'note' => __( 'Pear, peony, and white woods', 'aromiq-perfume' ), 'sale' => false ),
+		array( 'name' => __( 'Tagittis', 'aromiq-perfume' ), 'price' => '$204.00', 'note' => __( 'Smoky oud and golden resin', 'aromiq-perfume' ), 'sale' => false ),
+	);
+}
+
+/**
  * Render demo product cards when WooCommerce products are not available.
  *
+ * @param int    $limit Number of products to display.
+ * @param string $layout Card layout modifier.
  * @return void
  */
-function aromiq_perfume_demo_products() {
-	$products = array(
-		array( 'name' => __( 'Velvet Rose', 'aromiq-perfume' ), 'price' => '$199.00', 'note' => __( 'Soft floral signature', 'aromiq-perfume' ), 'sale' => false ),
-		array( 'name' => __( 'Amber Noir', 'aromiq-perfume' ), 'price' => '$89.00', 'note' => __( 'Warm evening blend', 'aromiq-perfume' ), 'sale' => true ),
-		array( 'name' => __( 'Citrus Aura', 'aromiq-perfume' ), 'price' => '$220.00', 'note' => __( 'Bright daily freshness', 'aromiq-perfume' ), 'sale' => false ),
-		array( 'name' => __( 'Sandal Mist', 'aromiq-perfume' ), 'price' => '$178.00', 'note' => __( 'Smooth woody trail', 'aromiq-perfume' ), 'sale' => false ),
-	);
+function aromiq_perfume_demo_products( $limit = 4, $layout = 'default' ) {
+	$products = array_slice( aromiq_perfume_demo_product_data(), 0, absint( $limit ) );
+	$index    = 0;
 
 	foreach ( $products as $product ) :
+		$index++;
 		?>
-		<article class="aromiq-product-card">
+		<article class="aromiq-product-card aromiq-product-card--<?php echo esc_attr( $layout ); ?>">
 			<?php if ( $product['sale'] ) : ?>
 				<span class="aromiq-sale-badge"><?php esc_html_e( 'Sale', 'aromiq-perfume' ); ?></span>
 			<?php endif; ?>
-			<div class="aromiq-product-visual" aria-hidden="true"></div>
+			<div class="aromiq-product-visual aromiq-product-visual--<?php echo esc_attr( $index ); ?>" aria-hidden="true"></div>
+			<div class="aromiq-product-actions" aria-hidden="true"><span><?php esc_html_e( 'Quick View', 'aromiq-perfume' ); ?></span><span><?php esc_html_e( 'Wishlist', 'aromiq-perfume' ); ?></span></div>
 			<h3><?php echo esc_html( $product['name'] ); ?></h3>
 			<p><?php echo esc_html( $product['note'] ); ?></p>
 			<strong class="aromiq-price"><?php echo esc_html( $product['price'] ); ?></strong>
@@ -98,16 +116,21 @@ function aromiq_perfume_demo_products() {
 /**
  * Render WooCommerce products when present, otherwise show curated demo products.
  *
- * @param int $limit Number of products to display.
+ * @param int    $limit Number of products to display.
+ * @param string $layout Card layout modifier.
  * @return void
  */
-function aromiq_perfume_product_grid( $limit = 4 ) {
+function aromiq_perfume_product_grid( $limit = 4, $layout = 'default' ) {
+	$limit = absint( $limit );
+
 	if ( class_exists( 'WooCommerce' ) && shortcode_exists( 'products' ) ) {
-		echo do_shortcode( '[products limit="' . absint( $limit ) . '" columns="4" orderby="date" order="DESC"]' );
+		echo '<div class="aromiq-woocommerce-grid aromiq-woocommerce-grid--' . esc_attr( $layout ) . '">';
+		echo do_shortcode( '[products limit="' . $limit . '" columns="4" orderby="date" order="DESC"]' );
+		echo '</div>';
 		return;
 	}
 
-	echo '<div class="aromiq-product-grid">';
-	aromiq_perfume_demo_products();
+	echo '<div class="aromiq-product-grid aromiq-product-grid--' . esc_attr( $layout ) . '">';
+	aromiq_perfume_demo_products( $limit, $layout );
 	echo '</div>';
 }

@@ -32,15 +32,16 @@
 					'theme_location' => 'primary',
 					'container'      => false,
 					'items_wrap'     => '<ul class="aromiq-menu">%3$s</ul>',
-					'depth'          => 1,
+					'depth'          => 3,
 				) );
 			} else {
 				?>
-				<a href="#collection"><?php esc_html_e( 'Collection', 'aromiq-perfume' ); ?></a>
-				<a href="#shop"><?php esc_html_e( 'Shop', 'aromiq-perfume' ); ?></a>
-				<a href="#for-him"><?php esc_html_e( 'For Him', 'aromiq-perfume' ); ?></a>
-				<a href="#for-her"><?php esc_html_e( 'For Her', 'aromiq-perfume' ); ?></a>
-				<a href="#contact"><?php esc_html_e( 'Contact', 'aromiq-perfume' ); ?></a>
+				<a href="#home"><?php esc_html_e( 'Home', 'aromiq-perfume' ); ?></a>
+				<a href="#shop"><?php esc_html_e( 'Category', 'aromiq-perfume' ); ?></a>
+				<a href="<?php echo esc_url( aromiq_perfume_shop_url() ); ?>"><?php esc_html_e( 'Shop', 'aromiq-perfume' ); ?></a>
+				<a href="#video"><?php esc_html_e( 'Elements', 'aromiq-perfume' ); ?></a>
+				<a href="#collection"><?php esc_html_e( 'Fragrance', 'aromiq-perfume' ); ?></a>
+				<a href="#contact"><?php esc_html_e( 'Pages', 'aromiq-perfume' ); ?></a>
 				<?php
 			}
 			?>

@@ -24,3 +24,14 @@ A custom WordPress theme that recreates a premium perfume-store landing page wit
 - Set your site title to your perfume brand name under **Settings → General**.
 - Set the homepage display to a static page using this theme under **Settings → Reading** if needed.
 - Add a custom logo under **Appearance → Customize → Site Identity**.
+
+
+## Perfume Mania-style sections
+
+This version follows the referenced Perfume Mania demo more closely with:
+
+- A large fragrance hero with a luxury bottle visual, circular backdrop, and floating product card.
+- Four category cards for Women, Men, Giftsets, and Unisex.
+- An immersive video block paired with compact product cards.
+- Premium fragrance note highlights, separate For Him and For Her product sections, collection tabs, favorite fragrance callouts, testimonials, and masonry gallery.
+- WooCommerce-aware product grids that fall back to styled demo products if WooCommerce is not installed.
