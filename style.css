@@ -1,0 +1,543 @@
+/*
+Theme Name: Aromiq Perfume Landing
+Theme URI: https://example.com/aromiq-perfume-landing
+Author: OpenAI
+Author URI: https://openai.com
+Description: A WooCommerce-ready perfume storefront landing page inspired by premium fragrance boutiques, with hero, collections, product grids, testimonials, gallery, and contact footer sections.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aromiq-perfume
+Tags: e-commerce, custom-logo, featured-images, full-width-template, one-column, translation-ready
+*/
+
+:root {
+  --am-bg: #fff8f0;
+  --am-panel: #fffdf9;
+  --am-ink: #211712;
+  --am-muted: #7d675b;
+  --am-accent: #9f5d47;
+  --am-accent-dark: #6f3526;
+  --am-gold: #c59a54;
+  --am-blush: #f4ded0;
+  --am-sage: #77846d;
+  --am-border: rgba(111, 53, 38, 0.16);
+  --am-shadow: 0 24px 70px rgba(93, 47, 35, 0.16);
+  --am-radius: 28px;
+  --am-container: min(1180px, calc(100vw - 40px));
+  --am-heading: "Cormorant Garamond", Georgia, serif;
+  --am-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--am-bg);
+  color: var(--am-ink);
+  font-family: var(--am-body);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.aromiq-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 248, 240, 0.88);
+  border-bottom: 1px solid var(--am-border);
+}
+.aromiq-header-inner {
+  width: var(--am-container);
+  margin: 0 auto;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.aromiq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--am-heading);
+  font-size: clamp(1.55rem, 2vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.aromiq-brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, var(--am-accent-dark), var(--am-gold));
+  box-shadow: 0 12px 28px rgba(111, 53, 38, .22);
+}
+.aromiq-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  color: var(--am-muted);
+  font-size: .95rem;
+  font-weight: 650;
+}
+.aromiq-menu { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); list-style: none; margin: 0; padding: 0; }
+.aromiq-nav a:hover { color: var(--am-accent-dark); }
+.aromiq-actions { display: flex; align-items: center; gap: 12px; }
+.aromiq-icon-button,
+.aromiq-menu-toggle {
+  border: 1px solid var(--am-border);
+  background: rgba(255,255,255,.7);
+  color: var(--am-accent-dark);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+}
+.aromiq-menu-toggle { display: none; }
+
+.aromiq-button,
+.wp-block-button__link,
+button:not(.aromiq-menu-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: var(--am-accent-dark);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: 0 18px 36px rgba(111, 53, 38, .2);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.aromiq-button:hover,
+.wp-block-button__link:hover,
+button:not(.aromiq-menu-toggle):hover {
+  transform: translateY(-2px);
+  background: var(--am-accent);
+  box-shadow: 0 22px 42px rgba(111, 53, 38, .26);
+}
+.aromiq-button--light {
+  color: var(--am-accent-dark);
+  background: #fff;
+  box-shadow: none;
+  border: 1px solid var(--am-border);
+}
+
+.aromiq-section {
+  width: var(--am-container);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+.aromiq-eyebrow {
+  color: var(--am-accent);
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.aromiq-title {
+  font-family: var(--am-heading);
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  line-height: .96;
+  margin: 0;
+  letter-spacing: -.035em;
+}
+.aromiq-section-title {
+  font-family: var(--am-heading);
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1;
+  margin: 0 0 18px;
+  letter-spacing: -.025em;
+}
+.aromiq-lede {
+  color: var(--am-muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  max-width: 680px;
+  margin: 20px 0 0;
+}
+
+.aromiq-hero {
+  position: relative;
+  overflow: hidden;
+  width: min(1400px, calc(100vw - 24px));
+  margin: 18px auto 0;
+  border-radius: clamp(26px, 4vw, 48px);
+  background:
+    radial-gradient(circle at 80% 18%, rgba(197, 154, 84, .24), transparent 28%),
+    radial-gradient(circle at 12% 85%, rgba(159, 93, 71, .18), transparent 28%),
+    linear-gradient(135deg, #fff6eb 0%, #f6dfcf 52%, #ead0be 100%);
+  box-shadow: var(--am-shadow);
+}
+.aromiq-hero-inner {
+  width: var(--am-container);
+  min-height: clamp(620px, 78vh, 820px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 70px);
+  padding: clamp(52px, 7vw, 96px) 0;
+}
+.aromiq-hero-copy { position: relative; z-index: 2; }
+.aromiq-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.aromiq-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+  max-width: 540px;
+}
+.aromiq-stat {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(255,255,255,.8);
+}
+.aromiq-stat strong {
+  display: block;
+  font-family: var(--am-heading);
+  font-size: 2rem;
+  color: var(--am-accent-dark);
+  line-height: 1;
+}
+.aromiq-stat span { color: var(--am-muted); font-size: .84rem; }
+.aromiq-hero-art {
+  position: relative;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+}
+.aromiq-bottle {
+  width: min(390px, 80%);
+  aspect-ratio: 3 / 4.35;
+  border-radius: 46% 46% 24% 24% / 34% 34% 18% 18%;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,.82) 18%, rgba(255,255,255,.22) 48%, rgba(111,53,38,.18) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(197,154,84,.5));
+  border: 1px solid rgba(255,255,255,.76);
+  box-shadow: inset 0 0 70px rgba(255,255,255,.48), 0 36px 90px rgba(111, 53, 38, .28);
+  position: relative;
+}
+.aromiq-bottle::before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 17%;
+  left: 33%;
+  top: -14%;
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(135deg, #6f3526, #c59a54);
+  box-shadow: 0 -14px 0 -4px rgba(111,53,38,.75);
+}
+.aromiq-bottle::after {
+  content: "Aromiq";
+  position: absolute;
+  inset: 40% 17% auto;
+  min-height: 94px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-family: var(--am-heading);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  color: var(--am-accent-dark);
+  background: rgba(255,248,240,.72);
+  border: 1px solid rgba(111,53,38,.14);
+}
+.aromiq-floating-card {
+  position: absolute;
+  right: 0;
+  bottom: 16%;
+  width: min(270px, 58%);
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.76);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 24px 60px rgba(111,53,38,.18);
+}
+.aromiq-floating-card h3 { margin: 0; font-family: var(--am-heading); font-size: 1.65rem; }
+.aromiq-floating-card p { color: var(--am-muted); margin: 8px 0 0; font-size: .9rem; }
+
+.aromiq-split {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+.aromiq-video-card,
+.aromiq-feature-card {
+  min-height: 430px;
+  border-radius: var(--am-radius);
+  background:
+    linear-gradient(rgba(33,23,18,.18), rgba(33,23,18,.3)),
+    radial-gradient(circle at 50% 25%, #f5dfd0, #b77862 46%, #5a2e25 100%);
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: var(--am-shadow);
+  overflow: hidden;
+}
+.aromiq-play {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.9);
+  color: var(--am-accent-dark);
+  font-size: 2rem;
+}
+.aromiq-feature-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+.aromiq-feature-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.64);
+  border: 1px solid var(--am-border);
+}
+.aromiq-feature-item span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--am-blush);
+  color: var(--am-accent-dark);
+  font-weight: 900;
+}
+.aromiq-feature-item h3 { margin: 0 0 4px; font-family: var(--am-heading); font-size: 1.55rem; }
+.aromiq-feature-item p { margin: 0; color: var(--am-muted); }
+
+.aromiq-product-grid,
+.aromiq-collection-grid,
+.aromiq-testimonial-grid,
+.aromiq-gallery-grid {
+  display: grid;
+  gap: 22px;
+}
+.aromiq-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 34px; }
+.aromiq-product-card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 26px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid var(--am-border);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.aromiq-product-card:hover { transform: translateY(-6px); box-shadow: var(--am-shadow); }
+.aromiq-product-visual {
+  min-height: 230px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,.8), transparent 30%),
+    linear-gradient(135deg, #f4d5c5, #bd7b64 48%, #6f3526);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.aromiq-product-visual::before {
+  content: "";
+  width: 74px;
+  height: 142px;
+  border-radius: 38px 38px 18px 18px;
+  background: linear-gradient(90deg, rgba(255,255,255,.4), rgba(255,255,255,.85), rgba(111,53,38,.2));
+  border: 1px solid rgba(255,255,255,.68);
+  box-shadow: 0 18px 46px rgba(33,23,18,.24);
+}
+.aromiq-sale-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: white;
+  background: var(--am-accent-dark);
+  font-size: .72rem;
+  font-weight: 900;
+}
+.aromiq-product-card h3 { margin: 18px 0 4px; font-family: var(--am-heading); font-size: 1.45rem; }
+.aromiq-product-card p { margin: 0; color: var(--am-muted); font-size: .92rem; }
+.aromiq-price { display: block; margin: 14px 0 16px; color: var(--am-accent-dark); font-weight: 900; }
+.aromiq-mini-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 999px;
+  padding: 11px 16px;
+  background: var(--am-blush);
+  color: var(--am-accent-dark);
+  font-weight: 850;
+}
+
+.aromiq-band {
+  width: min(1400px, calc(100vw - 24px));
+  margin: 0 auto;
+  border-radius: clamp(26px, 4vw, 48px);
+  background: #281712;
+  color: white;
+  overflow: hidden;
+}
+.aromiq-band .aromiq-section { padding-left: 0; padding-right: 0; }
+.aromiq-band .aromiq-lede,
+.aromiq-band .aromiq-feature-item p { color: rgba(255,255,255,.72); }
+.aromiq-band .aromiq-feature-item { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+
+.aromiq-collection-grid { grid-template-columns: repeat(3, 1fr); margin-top: 34px; }
+.aromiq-collection-card {
+  min-height: 420px;
+  padding: 28px;
+  border-radius: var(--am-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(180deg, transparent, rgba(33,23,18,.7)),
+    var(--card-gradient, linear-gradient(135deg, #f6dac9, #8c4a38));
+  color: white;
+  overflow: hidden;
+  box-shadow: var(--am-shadow);
+}
+.aromiq-collection-card h3 { font-family: var(--am-heading); font-size: 2.3rem; line-height: 1; margin: 0 0 10px; }
+.aromiq-collection-card p { margin: 0 0 20px; color: rgba(255,255,255,.78); }
+
+.aromiq-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.aromiq-tab {
+  border: 1px solid var(--am-border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: var(--am-muted);
+  background: rgba(255,255,255,.58);
+  font-weight: 800;
+}
+.aromiq-tab:first-child { background: var(--am-accent-dark); color: white; }
+
+.aromiq-testimonial-grid { grid-template-columns: repeat(2, 1fr); margin-top: 34px; }
+.aromiq-testimonial {
+  padding: clamp(26px, 4vw, 42px);
+  border-radius: var(--am-radius);
+  background: rgba(255,255,255,.72);
+  border: 1px solid var(--am-border);
+}
+.aromiq-stars { color: var(--am-gold); letter-spacing: .15em; }
+.aromiq-testimonial blockquote { margin: 18px 0; font-family: var(--am-heading); font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.2; }
+.aromiq-testimonial cite { color: var(--am-accent-dark); font-weight: 900; font-style: normal; }
+
+.aromiq-gallery-grid { grid-template-columns: repeat(6, 1fr); margin-top: 34px; }
+.aromiq-gallery-tile {
+  min-height: 180px;
+  border-radius: 24px;
+  background: var(--tile-gradient, linear-gradient(135deg, #f4d5c5, #8c4a38));
+  box-shadow: 0 16px 34px rgba(111,53,38,.13);
+}
+.aromiq-gallery-tile:nth-child(2n) { transform: translateY(26px); }
+
+.aromiq-site-footer {
+  margin-top: 56px;
+  background: #211712;
+  color: white;
+}
+.aromiq-footer-inner {
+  width: var(--am-container);
+  margin: 0 auto;
+  padding: clamp(44px, 7vw, 82px) 0;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 34px;
+}
+.aromiq-site-footer h2,
+.aromiq-site-footer h3 { font-family: var(--am-heading); margin-top: 0; }
+.aromiq-site-footer p,
+.aromiq-site-footer a { color: rgba(255,255,255,.72); }
+.aromiq-footer-list { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.aromiq-copyright {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 20px;
+  text-align: center;
+  color: rgba(255,255,255,.6);
+}
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+  padding: 16px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid var(--am-border);
+}
+.woocommerce span.onsale { background: var(--am-accent-dark); }
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button { border-radius: 999px; background: var(--am-accent-dark); color: #fff; }
+
+@media (max-width: 980px) {
+  .aromiq-menu-toggle { display: inline-grid; }
+  .aromiq-nav {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 76px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    border-radius: 22px;
+    background: rgba(255,253,249,.98);
+    border: 1px solid var(--am-border);
+    box-shadow: var(--am-shadow);
+  }
+  .aromiq-nav.is-open { display: flex; }
+  .aromiq-menu { flex-direction: column; align-items: stretch; gap: 14px; }
+  .aromiq-hero-inner,
+  .aromiq-split,
+  .aromiq-footer-inner { grid-template-columns: 1fr; }
+  .aromiq-hero-art { min-height: 460px; }
+  .aromiq-product-grid { grid-template-columns: repeat(2, 1fr); }
+  .aromiq-collection-grid { grid-template-columns: 1fr; }
+  .aromiq-gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  :root { --am-container: min(100% - 28px, 1180px); }
+  .aromiq-header-inner { min-height: 74px; }
+  .aromiq-actions .aromiq-button { display: none; }
+  .aromiq-hero-stats,
+  .aromiq-product-grid,
+  .aromiq-testimonial-grid,
+  .aromiq-gallery-grid { grid-template-columns: 1fr; }
+  .aromiq-gallery-tile:nth-child(2n) { transform: none; }
+  .aromiq-floating-card { position: static; width: 100%; margin-top: -60px; }
+}
